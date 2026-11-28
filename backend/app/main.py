@@ -9,6 +9,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.api.router import api_router
 from app.core.config import settings
 from app.core.database import async_engine
+from app.db.base import Base
+import app.models.user  # noqa: F401
+import app.models.resume  # noqa: F401
 from app.core.exceptions import (
     AppException,
     app_exception_handler,
@@ -34,6 +37,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         settings.ENVIRONMENT,
         settings.DEBUG,
     )
+    async with async_engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
     yield
     # Shutdown
     logger.info("Shutting down %s - closing database connections", settings.PROJECT_NAME)
