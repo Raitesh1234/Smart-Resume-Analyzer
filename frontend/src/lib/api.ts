@@ -30,6 +30,7 @@ export interface ResumeResponse {
   file_type: string;
   file_size_bytes: number;
   raw_text: string;
+  word_count?: number | null;
   parsed_data?: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;
